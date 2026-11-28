@@ -1,0 +1,14 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const dr=$("#mobile-drawer"),bd=$("#mobile-backdrop"),tg=$("#menu-toggle");
+const set=o=>{dr.classList.toggle("open",o);tg.setAttribute("aria-expanded",o);bd.hidden=!o;document.body.style.overflow=o?"hidden":""};
+tg.onclick=()=>set(true);$("#drawer-close").onclick=bd.onclick=()=>set(false);
+$$(".drawer-link").forEach(a=>a.onclick=()=>set(false));
+addEventListener("keydown",e=>e.key==="Escape"&&set(false));
+const h=$("#site-header"),sc=()=>h.classList.toggle("scrolled",scrollY>8);sc();addEventListener("scroll",sc,{passive:true});
+const rv=$$(".reveal");rv.forEach((e,i)=>e.style.setProperty("--i",i%4));
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});rv.forEach(e=>io.observe(e))}else rv.forEach(e=>e.classList.add("in"));
+const cb=$("#copy-address-btn"),ts=$("#toast");let t;
+const toast=m=>{ts.textContent=m;ts.hidden=false;clearTimeout(t);t=setTimeout(()=>ts.hidden=true,2400)};
+cb&&cb.addEventListener("click",async()=>{const a="69a Rue Adolphe Fischer, 1520 Luxembourg";try{await navigator.clipboard.writeText(a);toast(cb.dataset.copied)}catch{toast(a)}});
+const mb=$(".map-load");mb&&mb.addEventListener("click",()=>{const w=mb.parentElement,f=document.createElement("iframe");f.src=mb.dataset.src;f.title=mb.dataset.title;f.loading="lazy";f.referrerPolicy="no-referrer-when-downgrade";w.replaceChildren(f);w.classList.add("loaded")});
+$("#year").textContent=new Date().getFullYear()})();
